@@ -12,6 +12,14 @@
  #hud.min{max-width:none;padding:6px 12px}
  #hud.min #hudBody{display:none}
  #ctl{position:fixed;left:12px;bottom:10px;z-index:9;display:flex;flex-wrap:nowrap;gap:3px;max-width:none}
+/* CELULAR (Helio 23/07): o painel de localizacao (#nav) cobria Selecionar/Pincel. Em tela estreita a
+   localizacao SOBE p/ cima das duas barras de botoes e encolhe; os botoes ficam sempre acessiveis. */
+@media (max-width: 780px){
+  #nav{bottom:96px;right:8px;font-size:7px;line-height:1.35;max-width:56vw;opacity:.92}
+  #goto{bottom:40px;left:8px;max-width:calc(100vw - 16px);overflow-x:auto}
+  #ctl{bottom:8px;left:8px;max-width:calc(100vw - 16px);overflow-x:auto}
+  #ctl button{padding:6px 10px;font-size:11px}
+}
  #ctl button{font-size:8px;padding:3px 6px;margin:0;white-space:nowrap}
  #nav{position:fixed;right:12px;bottom:12px;z-index:9;background:#000a;padding:5px 7px;border-radius:7px;font-size:8px;color:#9aa3b2;font-family:ui-monospace,monospace;line-height:1.4;max-width:calc(46vw - 16px);word-break:break-word}
  #goto{position:fixed;left:12px;bottom:34px;z-index:9;background:#000a;padding:2px 6px;border-radius:8px;font-size:8px;color:#cbd5e1;font-family:ui-monospace,monospace;display:flex;gap:3px;align-items:center;max-width:none;flex-wrap:nowrap;white-space:nowrap}
