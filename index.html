@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>GRAN 2504 - Maquete v4.3 - Camada 1 completa</title>
 <style>
  body{margin:0;background:#14151a;color:#eee;font-family:system-ui,sans-serif;overflow:hidden}
@@ -502,6 +502,41 @@ addEventListener('mousemove',e=>{ if(selecting){ if(selStart){var _b=floorPt(e);
   else { const cd=new THREE.Vector3(); cam.getWorldDirection(cd); const rt=new THREE.Vector3().crossVectors(cd,cam.up).normalize(); const uv=new THREE.Vector3().crossVectors(rt,cd).normalize(); const k=dist*.0016; target.addScaledVector(rt,-dx*k); target.addScaledVector(uv,dy*k); }
   upd(); });
 addEventListener('wheel',e=>{dist=Math.min(30,Math.max(3,dist*(1+Math.sign(e.deltaY)*.08))); upd();});
+// ---- TOQUE (iPhone/Android) - Helio 23/07: no celular so dava zoom de pagina, sem orbitar ----
+// 1 dedo = orbitar · 2 dedos: pinca = zoom, arrasto do ponto medio = pan.
+ren.domElement.style.touchAction='none';
+var _t1=null,_td0=0,_tm0=null;
+function _tpts(e){ var a=[]; for(var i=0;i<e.touches.length;i++) a.push({x:e.touches[i].clientX,y:e.touches[i].clientY}); return a; }
+ren.domElement.addEventListener('touchstart',function(e){
+  var p=_tpts(e);
+  if(p.length===1){ _t1={x:p[0].x,y:p[0].y}; }
+  else if(p.length>=2){ _t1=null; _td0=Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y); _tm0={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}; }
+  e.preventDefault();
+},{passive:false});
+ren.domElement.addEventListener('touchmove',function(e){
+  var p=_tpts(e);
+  if(p.length===1&&_t1){
+    var dx=p[0].x-_t1.x, dy=p[0].y-_t1.y; _t1={x:p[0].x,y:p[0].y};
+    theta+=dx*.006; phi=Math.min(1.52,Math.max(.15,phi-dy*.006)); upd();
+  } else if(p.length>=2&&_tm0){
+    var d=Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y);
+    if(_td0>0){ dist=Math.min(30,Math.max(3,dist*_td0/d)); }
+    _td0=d;
+    var m={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};
+    var dx=m.x-_tm0.x, dy=m.y-_tm0.y; _tm0=m;
+    var cd=new THREE.Vector3(); cam.getWorldDirection(cd);
+    var rt=new THREE.Vector3().crossVectors(cd,cam.up).normalize();
+    var uv=new THREE.Vector3().crossVectors(rt,cd).normalize();
+    var k=dist*.0016; target.addScaledVector(rt,-dx*k); target.addScaledVector(uv,dy*k);
+    upd();
+  }
+  e.preventDefault();
+},{passive:false});
+ren.domElement.addEventListener('touchend',function(e){
+  var p=_tpts(e);
+  if(p.length===1){ _t1={x:p[0].x,y:p[0].y}; _tm0=null; _td0=0; }
+  else if(p.length===0){ _t1=null; _tm0=null; _td0=0; }
+},{passive:false});
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
 let t0=null, up=true, animPhi=null;
 document.getElementById('btn').onclick=()=>{ up=!up; t0=performance.now();
