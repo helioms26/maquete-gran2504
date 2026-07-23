@@ -12,14 +12,6 @@
  #hud.min{max-width:none;padding:6px 12px}
  #hud.min #hudBody{display:none}
  #ctl{position:fixed;left:12px;bottom:10px;z-index:9;display:flex;flex-wrap:nowrap;gap:3px;max-width:none}
-/* CELULAR (Helio 23/07): o painel de localizacao (#nav) cobria Selecionar/Pincel. Em tela estreita a
-   localizacao SOBE p/ cima das duas barras de botoes e encolhe; os botoes ficam sempre acessiveis. */
-@media (max-width: 780px){
-  #nav{bottom:96px;right:8px;font-size:7px;line-height:1.35;max-width:56vw;opacity:.92}
-  #goto{bottom:40px;left:8px;max-width:calc(100vw - 16px);overflow-x:auto}
-  #ctl{bottom:8px;left:8px;max-width:calc(100vw - 16px);overflow-x:auto}
-  #ctl button{padding:6px 10px;font-size:11px}
-}
  #ctl button{font-size:8px;padding:3px 6px;margin:0;white-space:nowrap}
  #nav{position:fixed;right:12px;bottom:12px;z-index:9;background:#000a;padding:5px 7px;border-radius:7px;font-size:8px;color:#9aa3b2;font-family:ui-monospace,monospace;line-height:1.4;max-width:calc(46vw - 16px);word-break:break-word}
  #goto{position:fixed;left:12px;bottom:34px;z-index:9;background:#000a;padding:2px 6px;border-radius:8px;font-size:8px;color:#cbd5e1;font-family:ui-monospace,monospace;display:flex;gap:3px;align-items:center;max-width:none;flex-wrap:nowrap;white-space:nowrap}
@@ -49,6 +41,15 @@
 #paintbar button{margin:0;font-size:8px;padding:2px 5px;min-width:16px}
 .pthb.act{background:#e0912f}
 .shp.act{background:#e0912f}
+
+/* CELULAR (Helio 23/07): o painel de localizacao (#nav) cobria Selecionar/Pincel. Em tela estreita a
+   localizacao SOBE p/ cima das duas barras de botoes e encolhe; os botoes ficam sempre acessiveis. */
+@media (max-width: 780px){
+  #nav{bottom:96px;right:8px;font-size:7px;line-height:1.35;max-width:56vw;opacity:.92}
+  #goto{bottom:40px;left:8px;max-width:calc(100vw - 16px);overflow-x:auto}
+  #ctl{bottom:8px;left:8px;max-width:calc(100vw - 16px);overflow-x:auto}
+  #ctl button{padding:6px 10px;font-size:11px}
+}
 </style></head><body>
 <div id="hud"><h1 id="hudTitle">GRAN 2504 - Maquete 3D</h1></div>
 <div id="mov"><div class="mvr"><button class="sec" id="grpbtn" title="alterna entre selecionar a peça ou o objeto inteiro">Sel: peça</button><b id="movNome" style="align-self:center">(clique numa peça)</b></div><div class="mvr"><span class="mvl">mover</span><input id="movStep" value="0.05" title="passo em metros"><button class="sec" id="mvXm" title="x menor">O</button><button class="sec" id="mvXp" title="x maior">L</button><button class="sec" id="mvZm" title="z menor">N</button><button class="sec" id="mvZp" title="z maior">S</button><button class="sec" id="mvYp" title="sobe">&#8593;</button><button class="sec" id="mvYm" title="desce">&#8595;</button></div><div class="mvr"><span class="mvl">girar</span><input id="movAng" value="15" title="ângulo em graus"><button class="sec" id="mvYm1" title="gira no eixo vertical (planta)">Y &#8634;</button><button class="sec" id="mvYp1">Y &#8635;</button><button class="sec" id="mvXm1" title="tomba no eixo X">X &#8634;</button><button class="sec" id="mvXp1">X &#8635;</button><button class="sec" id="mvZm1" title="tomba no eixo Z">Z &#8634;</button><button class="sec" id="mvZp1">Z &#8635;</button></div><div class="mvr"><button class="sec" id="mvZero">zerar</button><button class="sec" id="mvCopy">copiar</button><button class="sec pstep" data-p="0.01">passo fino</button><button class="sec pstep" data-p="0.002">passo micro</button><span id="movOut" class="mvl" style="opacity:.9">&Delta; 0</span></div></div>
